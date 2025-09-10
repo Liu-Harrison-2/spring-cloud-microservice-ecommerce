@@ -1,0 +1,27 @@
+package com.liuhy.order.config;
+
+import feign.Logger;
+import feign.RetryableException;
+import feign.Retryer;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.client.RestTemplate;
+
+@Configuration
+public class OrderServiceConfig {
+
+    @Bean
+    Retryer retryer(){
+        return new Retryer.Default();
+    }
+
+    @Bean
+    Logger.Level feignLoggerLevel(){
+        return Logger.Level.FULL;
+    }
+
+    @Bean
+    public RestTemplate restTemplate (){
+        return new RestTemplate();
+    }
+}

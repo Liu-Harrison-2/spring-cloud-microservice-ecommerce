@@ -1,0 +1,33 @@
+# 使用80端口就可以只写localhost就能访问，如localhost/api/order
+server:
+  port: 80
+
+spring:
+  application:
+    name: gateway
+  profiles:
+    active: dev
+    include: route
+  cloud:
+    nacos:
+      server-addr: 127.0.0.1:8848
+      config:
+        namespace: ${spring.profiles.active:dev}
+      discovery:
+        namespace: ${spring.profiles.active:dev}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+---
+spring:
+  config:
+    activate:
+      on-profile: test
+---
+spring:
+  config:
+     activate:
+      on-profile: prod
